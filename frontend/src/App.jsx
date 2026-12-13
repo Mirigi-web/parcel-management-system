@@ -1,17 +1,26 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+// Authentication
 import Login from "./pages/login";
-import Dashboard from "./pages/Dashboard";
-import MyParcels from "./pages/Myparcels";
-import TrackParcel from "./pages/Trackparcel";
+
+// Customer Pages
+import Dashboard from "./pages/dashboard";
+import MyParcels from "./pages/myparcels";
+import TrackParcel from "./pages/trackparcel";
+
+// Staff Pages
 import StaffDashboard from "./pages/staffDashboard";
-import AddCustomer from "./pages/Addcustomer";
-import CreateParcel from "./pages/Createparcel";
+import AddCustomer from "./pages/addcustomer";
+import CreateParcel from "./pages/createparcel";
 import ManageParcels from "./pages/Manageparcels";
-import UpdateParcelStatus from "./pages/Updateparcelstatus";
-import StaffPayment from "./pages/StaffPayment"; // 🔥 NEW IMPORT
+import UpdateParcelStatus from "./pages/updateparcelstatus";
+import StaffPayment from "./pages/StaffPayment";
+import ScanParcel from "./pages/ScanParcel";
+
+// Admin Pages
 import AdminDashboard from "./pages/AdminDashboard";
-import AdminParcels from "./pages/Adminparcels";
+import AdminParcels from "./pages/AdminParcels";
 import AdminPricing from "./pages/AdminPricing";
 import StaffManagement from "./pages/StaffManagement";
 import BranchManagement from "./pages/BranchManagement";
@@ -19,30 +28,29 @@ import CustomerManagement from "./pages/CustomerManagement";
 import AdminTools from "./pages/AdminTools";
 import AdminReports from "./pages/AdminReports";
 import AdminNotifications from "./pages/AdminNotifications";
-import ScanParcel from "./pages/ScanParcel";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Login */}
         <Route path="/" element={<Login />} />
 
-        {/* Customer */}
+        {/* Customer Routes */}
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/my-parcels" element={<MyParcels />} />
         <Route path="/track-parcel" element={<TrackParcel />} />
 
-        {/* Staff */}
+        {/* Staff Routes */}
         <Route path="/staff-dashboard" element={<StaffDashboard />} />
         <Route path="/add-customer" element={<AddCustomer />} />
         <Route path="/create-parcel" element={<CreateParcel />} />
         <Route path="/manage-parcels" element={<ManageParcels />} />
         <Route path="/update-parcel-status" element={<UpdateParcelStatus />} />
-        <Route path="/collect-payment" element={<StaffPayment />} /> {/* 🔥 NEW ROUTE */}
-        <Route path="/scan-parcel" element={<ScanParcel />} /> {/* 🔥 NEW ROUTE */
-        }
+        <Route path="/collect-payment" element={<StaffPayment />} />
+        <Route path="/scan-parcel" element={<ScanParcel />} />
 
-        {/* Admin */}
+        {/* Admin Routes */}
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/admin-parcels" element={<AdminParcels />} />
         <Route path="/admin-pricing" element={<AdminPricing />} />
@@ -55,9 +63,8 @@ function App() {
         <Route path="/admin-fleet" element={<AdminTools />} />
         <Route path="/admin-bulk-messages" element={<AdminTools />} />
         <Route path="/admin-finances" element={<AdminTools />} />
-        
 
-        {/* Unknown URLs */}
+        {/* Unknown Routes */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

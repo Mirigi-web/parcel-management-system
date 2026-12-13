@@ -107,6 +107,12 @@ function StaffDashboard() {
       path: "/collect-payment",
       icon: "💳",
     },
+        {
+      title: "Scan Parcel",
+      description: "Scan a parcel barcode using the camera.",
+      path: "/scan-parcel",
+      icon: "📷",
+    },
   ];
 
   const stats = [
